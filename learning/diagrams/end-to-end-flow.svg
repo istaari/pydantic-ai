@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .row-label { font-size: 13px; font-weight: 700; fill: #475569; letter-spacing: 0.5px; }
+      .box-title { font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .box-sub { font-size: 12px; font-weight: 400; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .edge-dash { stroke: #B45309; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrow); }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #0F172A; text-anchor: middle; }
+      .pill { fill: #F8FAFC; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="600" y="64" class="title" text-anchor="middle">End-to-End Execution Trace: agent.run_sync()</text>
+
+  <!-- Phase Labels -->
+  <text x="60" y="102" class="row-label">PHASE 1: RUN ENTRY &amp; PROMPT SETUP</text>
+  <text x="60" y="308" class="row-label">PHASE 2: MODEL REQUEST &amp; PROVIDER WIRE (RIGHT TO LEFT)</text>
+  <text x="60" y="514" class="row-label">PHASE 3: TOOL EXECUTION &amp; FINAL OUTPUT</text>
+
+  <!-- Row 1 (Left to Right, y=120..210) -->
+  <!-- Box 1 -->
+  <rect x="60" y="120" width="220" height="90" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="170" y="152" class="box-title" fill="#134E4A">
+    <tspan x="170" dy="0">1. Agent.run_sync</tspan>
+  </text>
+  <text x="170" y="176" class="box-sub">
+    <tspan x="170" dy="0">enters event loop</tspan>
+  </text>
+
+  <!-- Box 2 -->
+  <rect x="340" y="120" width="220" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="450" y="152" class="box-title" fill="#312E81">
+    <tspan x="450" dy="0">2. Agent.iter</tspan>
+  </text>
+  <text x="450" y="176" class="box-sub">
+    <tspan x="450" dy="0">calls _prepare_run</tspan>
+  </text>
+
+  <!-- Box 3 -->
+  <rect x="620" y="120" width="240" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="740" y="148" class="box-title" fill="#312E81">
+    <tspan x="740" dy="0">3. _PreparedAgentRun</tspan>
+    <tspan x="740" dy="18">.open()</tspan>
+  </text>
+  <text x="740" y="190" class="box-sub">
+    <tspan x="740" dy="0">capabilities &amp; deps</tspan>
+  </text>
+
+  <!-- Box 4 -->
+  <rect x="920" y="120" width="220" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="1030" y="152" class="box-title" fill="#312E81">
+    <tspan x="1030" dy="0">4. UserPromptNode</tspan>
+  </text>
+  <text x="1030" y="176" class="box-sub">
+    <tspan x="1030" dy="0">appends prompt</tspan>
+  </text>
+
+  <!-- Row 2 (Right to Left, y=326..416) -->
+  <!-- Box 8 (leftmost) -->
+  <rect x="60" y="326" width="220" height="90" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="170" y="358" class="box-title" fill="#78350F">
+    <tspan x="170" dy="0">8. ModelResponse</tspan>
+  </text>
+  <text x="170" y="382" class="box-sub">
+    <tspan x="170" dy="0">parts &amp; RequestUsage</tspan>
+  </text>
+
+  <!-- Box 7 -->
+  <rect x="340" y="326" width="220" height="90" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="450" y="354" class="box-title" fill="#134E4A">
+    <tspan x="450" dy="0">7. Provider &amp;</tspan>
+    <tspan x="450" dy="18">ModelProfile</tspan>
+  </text>
+  <text x="450" y="396" class="box-sub">
+    <tspan x="450" dy="0">auth &amp; API quirks</tspan>
+  </text>
+
+  <!-- Box 6 -->
+  <rect x="620" y="326" width="240" height="90" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="740" y="358" class="box-title" fill="#134E4A">
+    <tspan x="740" dy="0">6. Model.request</tspan>
+  </text>
+  <text x="740" y="382" class="box-sub">
+    <tspan x="740" dy="0">wire translation</tspan>
+  </text>
+
+  <!-- Box 5 (rightmost) -->
+  <rect x="920" y="326" width="220" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="1030" y="354" class="box-title" fill="#312E81">
+    <tspan x="1030" dy="0">5. ModelRequest</tspan>
+    <tspan x="1030" dy="18">Node</tspan>
+  </text>
+  <text x="1030" y="396" class="box-sub">
+    <tspan x="1030" dy="0">prepares &amp; checks</tspan>
+  </text>
+
+  <!-- Row 3 (Left to Right, y=532..622) -->
+  <!-- Box 9 -->
+  <rect x="60" y="532" width="220" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="170" y="564" class="box-title" fill="#312E81">
+    <tspan x="170" dy="0">9. CallToolsNode</tspan>
+  </text>
+  <text x="170" y="588" class="box-sub">
+    <tspan x="170" dy="0">process_tool_calls</tspan>
+  </text>
+
+  <!-- Box 10 -->
+  <rect x="340" y="532" width="220" height="90" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="450" y="564" class="box-title" fill="#78350F">
+    <tspan x="450" dy="0">10. ToolManager</tspan>
+  </text>
+  <text x="450" y="588" class="box-sub">
+    <tspan x="450" dy="0">validates &amp; runs</tspan>
+  </text>
+
+  <!-- Box 11 -->
+  <rect x="620" y="532" width="240" height="90" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="740" y="564" class="box-title" fill="#78350F">
+    <tspan x="740" dy="0">11. OutputSchema</tspan>
+  </text>
+  <text x="740" y="588" class="box-sub">
+    <tspan x="740" dy="0">validates output</tspan>
+  </text>
+
+  <!-- Box 12 -->
+  <rect x="920" y="532" width="220" height="90" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="1030" y="564" class="box-title" fill="#134E4A">
+    <tspan x="1030" dy="0">12. AgentRunResult</tspan>
+  </text>
+  <text x="1030" y="588" class="box-sub">
+    <tspan x="1030" dy="0">End(FinalResult)</tspan>
+  </text>
+
+  <!-- Row 1 Arrows -->
+  <path d="M 280 165 L 336 165" class="edge"/>
+  <path d="M 560 165 L 616 165" class="edge"/>
+  <path d="M 860 165 L 916 165" class="edge"/>
+
+  <!-- Transition Row 1 -> Row 2 -->
+  <path d="M 1030 210 L 1030 322" class="edge"/>
+  <rect x="975" y="254" width="110" height="20" rx="4" class="pill"/>
+  <text x="1030" y="268" class="edge-label">next step</text>
+
+  <!-- Row 2 Arrows (Right to Left) -->
+  <path d="M 920 371 L 864 371" class="edge"/>
+  <path d="M 620 371 L 564 371" class="edge"/>
+  <path d="M 340 371 L 284 371" class="edge"/>
+
+  <!-- Transition Row 2 -> Row 3 -->
+  <path d="M 170 416 L 170 528" class="edge"/>
+  <rect x="112" y="460" width="116" height="20" rx="4" class="pill"/>
+  <text x="170" y="474" class="edge-label">dispatch parts</text>
+
+  <!-- Row 3 Arrows -->
+  <path d="M 280 577 L 336 577" class="edge"/>
+  <path d="M 560 577 L 616 577" class="edge"/>
+  <path d="M 860 577 L 916 577" class="edge"/>
+
+  <!-- Loop-back Arrow: ToolManager / OutputSchema retry -> ModelRequestNode -->
+  <path d="M 450 532 L 450 470 L 1060 470 L 1060 420" class="edge-dash"/>
+  <rect x="650" y="460" width="210" height="20" rx="4" class="pill"/>
+  <text x="755" y="474" class="edge-label" fill="#B45309">tool return or ModelRetry -&gt; next step</text>
+
+  <!-- Footer -->
+  <text x="600" y="684" class="box-sub">Dashed path loops back to ModelRequestNode when tools run or validation raises ModelRetry.</text>
+</svg>

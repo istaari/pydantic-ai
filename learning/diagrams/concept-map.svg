@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .box-title { font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .box-sub { font-size: 12px; font-weight: 400; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #0F172A; text-anchor: middle; }
+      .pill { fill: #F8FAFC; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="600" y="64" class="title" text-anchor="middle">Pydantic AI Core Concept Map</text>
+
+  <!-- Column 1 (x=60..280): Entry & Extensions -->
+  <!-- Box 1: Agent -->
+  <rect x="60" y="108" width="220" height="86" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="170" y="140" class="box-title" fill="#312E81">
+    <tspan x="170" dy="0">Agent</tspan>
+  </text>
+  <text x="170" y="164" class="box-sub">
+    <tspan x="170" dy="0">AgentDepsT &amp; OutputDataT</tspan>
+  </text>
+
+  <!-- Box 2: AbstractCapability -->
+  <rect x="60" y="294" width="220" height="86" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="170" y="326" class="box-title" fill="#312E81">
+    <tspan x="170" dy="0">AbstractCapability</tspan>
+  </text>
+  <text x="170" y="350" class="box-sub">
+    <tspan x="170" dy="0">middleware hooks</tspan>
+  </text>
+
+  <!-- Box 3: UIAdapter -->
+  <rect x="60" y="544" width="220" height="86" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="170" y="576" class="box-title" fill="#134E4A">
+    <tspan x="170" dy="0">UIAdapter</tspan>
+  </text>
+  <text x="170" y="600" class="box-sub">
+    <tspan x="170" dy="0">AG-UI &amp; Vercel AI</tspan>
+  </text>
+
+  <!-- Column 2 (x=350..570): Run State & Context -->
+  <!-- Box 4: GraphAgentDeps -->
+  <rect x="350" y="108" width="220" height="86" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="460" y="140" class="box-title" fill="#312E81">
+    <tspan x="460" dy="0">GraphAgentDeps</tspan>
+  </text>
+  <text x="460" y="164" class="box-sub">
+    <tspan x="460" dy="0">live run config</tspan>
+  </text>
+
+  <!-- Box 5: GraphAgentState -->
+  <rect x="350" y="294" width="220" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="460" y="326" class="box-title" fill="#78350F">
+    <tspan x="460" dy="0">GraphAgentState</tspan>
+  </text>
+  <text x="460" y="350" class="box-sub">
+    <tspan x="460" dy="0">persisted run state</tspan>
+  </text>
+
+  <!-- Box 6: RunContext -->
+  <rect x="350" y="544" width="220" height="86" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="460" y="576" class="box-title" fill="#312E81">
+    <tspan x="460" dy="0">RunContext</tspan>
+  </text>
+  <text x="460" y="600" class="box-sub">
+    <tspan x="460" dy="0">deps, messages, emit</tspan>
+  </text>
+
+  <!-- Column 3 (x=640..860): Tools, Output, Protocol -->
+  <!-- Box 7: AbstractToolset -->
+  <rect x="640" y="108" width="220" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="750" y="140" class="box-title" fill="#78350F">
+    <tspan x="750" dy="0">AbstractToolset</tspan>
+  </text>
+  <text x="750" y="164" class="box-sub">
+    <tspan x="750" dy="0">ToolManager &amp; tools</tspan>
+  </text>
+
+  <!-- Box 8: ModelMessage -->
+  <rect x="640" y="294" width="220" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="750" y="326" class="box-title" fill="#78350F">
+    <tspan x="750" dy="0">ModelMessage</tspan>
+  </text>
+  <text x="750" y="350" class="box-sub">
+    <tspan x="750" dy="0">Request &amp; Response</tspan>
+  </text>
+
+  <!-- Box 9: AgentStreamEvent -->
+  <rect x="640" y="544" width="220" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="750" y="576" class="box-title" fill="#78350F">
+    <tspan x="750" dy="0">AgentStreamEvent</tspan>
+  </text>
+  <text x="750" y="600" class="box-sub">
+    <tspan x="750" dy="0">EventStreamBuffer</tspan>
+  </text>
+
+  <!-- Column 4 (x=930..1140): Model, Provider, Output -->
+  <!-- Box 10: OutputSchema -->
+  <rect x="930" y="108" width="210" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="1035" y="140" class="box-title" fill="#78350F">
+    <tspan x="1035" dy="0">OutputSchema</tspan>
+  </text>
+  <text x="1035" y="164" class="box-sub">
+    <tspan x="1035" dy="0">Tool / Native / Prompted</tspan>
+  </text>
+
+  <!-- Box 11: Model -->
+  <rect x="930" y="294" width="210" height="86" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="1035" y="326" class="box-title" fill="#134E4A">
+    <tspan x="1035" dy="0">Model</tspan>
+  </text>
+  <text x="1035" y="350" class="box-sub">
+    <tspan x="1035" dy="0">wire protocol adapter</tspan>
+  </text>
+
+  <!-- Box 12: Provider & ModelProfile -->
+  <rect x="930" y="544" width="210" height="86" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="1035" y="572" class="box-title" fill="#134E4A">
+    <tspan x="1035" dy="0">Provider &amp;</tspan>
+    <tspan x="1035" dy="18">ModelProfile</tspan>
+  </text>
+  <text x="1035" y="614" class="box-sub">
+    <tspan x="1035" dy="0">auth &amp; model facts</tspan>
+  </text>
+
+  <!-- Edges -->
+  <!-- Agent -> GraphAgentDeps -->
+  <path d="M 280 151 L 346 151" class="edge"/>
+  <rect x="288" y="128" width="54" height="18" rx="4" class="pill"/>
+  <text x="315" y="141" class="edge-label">builds</text>
+
+  <!-- Agent -> AbstractCapability -->
+  <path d="M 170 194 L 170 290" class="edge"/>
+  <rect x="142" y="232" width="56" height="18" rx="4" class="pill"/>
+  <text x="170" y="245" class="edge-label">runs</text>
+
+  <!-- AbstractCapability -> GraphAgentDeps -->
+  <path d="M 280 320 L 315 320 L 315 170 L 346 170" class="edge"/>
+  <rect x="282" y="232" width="66" height="18" rx="4" class="pill"/>
+  <text x="315" y="245" class="edge-label">wraps</text>
+
+  <!-- GraphAgentDeps -> GraphAgentState -->
+  <path d="M 460 194 L 460 290" class="edge"/>
+  <rect x="430" y="232" width="60" height="18" rx="4" class="pill"/>
+  <text x="460" y="245" class="edge-label">drives</text>
+
+  <!-- GraphAgentState -> RunContext -->
+  <path d="M 460 380 L 460 540" class="edge"/>
+  <rect x="424" y="450" width="72" height="18" rx="4" class="pill"/>
+  <text x="460" y="463" class="edge-label">rebuilds</text>
+
+  <!-- GraphAgentDeps -> AbstractToolset -->
+  <path d="M 570 151 L 636 151" class="edge"/>
+  <rect x="580" y="128" width="50" height="18" rx="4" class="pill"/>
+  <text x="605" y="141" class="edge-label">owns</text>
+
+  <!-- AbstractToolset -> OutputSchema -->
+  <path d="M 860 151 L 926 151" class="edge"/>
+  <rect x="868" y="128" width="54" height="18" rx="4" class="pill"/>
+  <text x="895" y="141" class="edge-label">feeds</text>
+
+  <!-- GraphAgentState -> ModelMessage -->
+  <path d="M 570 337 L 636 337" class="edge"/>
+  <rect x="580" y="314" width="50" height="18" rx="4" class="pill"/>
+  <text x="605" y="327" class="edge-label">holds</text>
+
+  <!-- ModelMessage -> Model -->
+  <path d="M 860 337 L 926 337" class="edge"/>
+  <rect x="862" y="314" width="66" height="18" rx="4" class="pill"/>
+  <text x="895" y="327" class="edge-label">formats</text>
+
+  <!-- Provider & ModelProfile -> Model -->
+  <path d="M 1035 544 L 1035 384" class="edge"/>
+  <rect x="985" y="450" width="100" height="18" rx="4" class="pill"/>
+  <text x="1035" y="463" class="edge-label">configures</text>
+
+  <!-- RunContext -> AgentStreamEvent -->
+  <path d="M 570 587 L 636 587" class="edge"/>
+  <rect x="580" y="564" width="50" height="18" rx="4" class="pill"/>
+  <text x="605" y="577" class="edge-label">emits</text>
+
+  <!-- AgentStreamEvent -> UIAdapter -->
+  <path d="M 750 630 L 750 680 L 170 680 L 170 634" class="edge"/>
+  <rect x="395" y="670" width="130" height="18" rx="4" class="pill"/>
+  <text x="460" y="683" class="edge-label">translates to UI</text>
+</svg>

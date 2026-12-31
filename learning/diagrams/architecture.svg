@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .tier-label { font-size: 13px; font-weight: 700; fill: #475569; letter-spacing: 0.5px; }
+      .box-title { font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .box-sub { font-size: 12px; font-weight: 400; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #0F172A; text-anchor: middle; }
+      .pill { fill: #F8FAFC; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="600" y="64" class="title" text-anchor="middle">Pydantic AI Workspace and Core Architecture</text>
+
+  <!-- Tier Labels -->
+  <text x="60" y="102" class="tier-label">ENTRY POINTS &amp; CLIENTS</text>
+  <text x="60" y="302" class="tier-label">CORE RUNTIME (pydantic_ai_slim/)</text>
+  <text x="60" y="512" class="tier-label">ADAPTERS, EXTENSIONS &amp; DURABILITY</text>
+
+  <!-- Tier 1: Entry Points & Clients (y=120..208) -->
+  <!-- Box 1: User Application -->
+  <rect x="60" y="120" width="230" height="88" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="175" y="150" class="box-title" fill="#134E4A">
+    <tspan x="175" dy="0">User Application</tspan>
+  </text>
+  <text x="175" y="174" class="box-sub">
+    <tspan x="175" dy="0">Agent.run_sync / iter</tspan>
+  </text>
+
+  <!-- Box 2: CLIs: clai & Pax -->
+  <rect x="340" y="120" width="230" height="88" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="455" y="150" class="box-title" fill="#134E4A">
+    <tspan x="455" dy="0">CLIs: clai</tspan>
+    <tspan x="455" dy="18">&amp; Pax</tspan>
+  </text>
+  <text x="455" y="192" class="box-sub">
+    <tspan x="455" dy="0">clai/ &amp; pydantic_ai_pax/</tspan>
+  </text>
+
+  <!-- Box 3: UI Adapters -->
+  <rect x="620" y="120" width="230" height="88" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="735" y="150" class="box-title" fill="#134E4A">
+    <tspan x="735" dy="0">UI Adapters</tspan>
+  </text>
+  <text x="735" y="174" class="box-sub">
+    <tspan x="735" dy="0">AG-UI &amp; Vercel AI</tspan>
+  </text>
+
+  <!-- Box 4: Pydantic Evals -->
+  <rect x="900" y="120" width="240" height="88" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="1020" y="150" class="box-title" fill="#134E4A">
+    <tspan x="1020" dy="0">Pydantic Evals</tspan>
+  </text>
+  <text x="1020" y="174" class="box-sub">
+    <tspan x="1020" dy="0">pydantic_evals/</tspan>
+  </text>
+
+  <!-- Tier 2: Core Runtime (y=320..418) -->
+  <!-- Box 5: Agent Facade -->
+  <rect x="60" y="320" width="230" height="98" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="175" y="352" class="box-title" fill="#312E81">
+    <tspan x="175" dy="0">Agent Facade</tspan>
+  </text>
+  <text x="175" y="376" class="box-sub">
+    <tspan x="175" dy="0">agent/__init__.py</tspan>
+    <tspan x="175" dy="16">_PreparedAgentRun</tspan>
+  </text>
+
+  <!-- Box 6: Agent Graph Loop -->
+  <rect x="340" y="320" width="240" height="98" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="460" y="352" class="box-title" fill="#312E81">
+    <tspan x="460" dy="0">Agent Graph</tspan>
+    <tspan x="460" dy="18">Loop</tspan>
+  </text>
+  <text x="460" y="394" class="box-sub">
+    <tspan x="460" dy="0">_agent_graph.py</tspan>
+  </text>
+
+  <!-- Box 7: Tool Manager -->
+  <rect x="630" y="320" width="230" height="98" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="745" y="352" class="box-title" fill="#78350F">
+    <tspan x="745" dy="0">Tool Manager</tspan>
+    <tspan x="745" dy="18">&amp; Toolsets</tspan>
+  </text>
+  <text x="745" y="394" class="box-sub">
+    <tspan x="745" dy="0">tool_manager.py</tspan>
+  </text>
+
+  <!-- Box 8: Output Schema -->
+  <rect x="910" y="320" width="230" height="98" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="1025" y="352" class="box-title" fill="#78350F">
+    <tspan x="1025" dy="0">Output Schema</tspan>
+    <tspan x="1025" dy="18">&amp; Messages</tspan>
+  </text>
+  <text x="1025" y="394" class="box-sub">
+    <tspan x="1025" dy="0">_output.py &amp; messages.py</tspan>
+  </text>
+
+  <!-- Tier 3: Adapters & Extensions (y=532..630) -->
+  <!-- Box 9: Models & Profiles -->
+  <rect x="60" y="532" width="230" height="98" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="175" y="564" class="box-title" fill="#134E4A">
+    <tspan x="175" dy="0">Models &amp;</tspan>
+    <tspan x="175" dy="18">Profiles</tspan>
+  </text>
+  <text x="175" y="606" class="box-sub">
+    <tspan x="175" dy="0">models/ &amp; profiles/</tspan>
+  </text>
+
+  <!-- Box 10: Providers & Auth -->
+  <rect x="340" y="532" width="240" height="98" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="460" y="564" class="box-title" fill="#134E4A">
+    <tspan x="460" dy="0">Providers &amp;</tspan>
+    <tspan x="460" dy="18">Auth</tspan>
+  </text>
+  <text x="460" y="606" class="box-sub">
+    <tspan x="460" dy="0">providers/ &amp; Gateway</tspan>
+  </text>
+
+  <!-- Box 11: Capabilities & Harness -->
+  <rect x="630" y="532" width="230" height="98" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="745" y="564" class="box-title" fill="#312E81">
+    <tspan x="745" dy="0">Capabilities &amp;</tspan>
+    <tspan x="745" dy="18">Harness</tspan>
+  </text>
+  <text x="745" y="606" class="box-sub">
+    <tspan x="745" dy="0">capabilities/ &amp; harness</tspan>
+  </text>
+
+  <!-- Box 12: Durable Execution -->
+  <rect x="910" y="532" width="230" height="98" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="1025" y="564" class="box-title" fill="#312E81">
+    <tspan x="1025" dy="0">Durable</tspan>
+    <tspan x="1025" dy="18">Execution</tspan>
+  </text>
+  <text x="1025" y="606" class="box-sub">
+    <tspan x="1025" dy="0">durable_exec/</tspan>
+  </text>
+
+  <!-- Arrows: Tier 1 -> Tier 2 -->
+  <path d="M 175 208 L 175 316" class="edge"/>
+  <rect x="118" y="248" width="114" height="20" rx="4" class="pill"/>
+  <text x="175" y="262" class="edge-label">prompt &amp; deps</text>
+
+  <path d="M 455 208 L 455 256 L 220 256 L 220 316" class="edge"/>
+  <path d="M 735 208 L 735 240 L 250 240 L 250 316" class="edge"/>
+  <path d="M 1020 208 L 1020 272 L 270 272 L 270 316" class="edge"/>
+  <rect x="570" y="230" width="130" height="20" rx="4" class="pill"/>
+  <text x="635" y="244" class="edge-label">run &amp; stream API</text>
+
+  <!-- Arrows: Tier 2 horizontal -->
+  <path d="M 290 369 L 336 369" class="edge"/>
+  <path d="M 580 369 L 626 369" class="edge"/>
+  <path d="M 860 369 L 906 369" class="edge"/>
+
+  <!-- Arrows: Tier 2 <-> Tier 3 -->
+  <path d="M 420 418 L 420 468 L 175 468 L 175 528" class="edge"/>
+  <rect x="230" y="458" width="110" height="20" rx="4" class="pill"/>
+  <text x="285" y="472" class="edge-label">wire requests</text>
+
+  <path d="M 290 581 L 336 581" class="edge"/>
+  <rect x="292" y="556" width="44" height="18" rx="4" class="pill"/>
+  <text x="314" y="569" class="edge-label">auth</text>
+
+  <path d="M 745 532 L 745 480 L 495 480 L 495 422" class="edge"/>
+  <rect x="565" y="470" width="110" height="20" rx="4" class="pill"/>
+  <text x="620" y="484" class="edge-label">hooks &amp; tools</text>
+
+  <path d="M 1025 532 L 1025 468 L 535 468 L 535 422" class="edge"/>
+  <rect x="815" y="458" width="116" height="20" rx="4" class="pill"/>
+  <text x="873" y="472" class="edge-label">durable replay</text>
+
+  <!-- Footer Note -->
+  <text x="600" y="692" class="box-sub">pydantic-ai installs pydantic-ai-slim with common extras; pydantic_graph powers the three-node loop.</text>
+</svg>
